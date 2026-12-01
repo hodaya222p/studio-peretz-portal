@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>סטודיו פרץ · כניסה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500&family=Cinzel:wght@500&display=swap">
+<style>
+:root{--bg:#F5F1EA;--raise:#FFFFFF;--line:#E4DACB;--walnut:#4B382D;--bronze:#A47C61;--fg:#3A2C24;--muted:#857A6E;--bad:#A14B3A}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Assistant,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.gate{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.side{display:grid;place-items:center;padding:32px 20px}
+.photo{position:relative;min-height:100vh;background:#D9CBB8;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(40,28,21,.5),rgba(40,28,21,0) 46%)}
+.photo figcaption{position:absolute;inset-inline:28px;bottom:26px;z-index:1;color:#F5F1EA}
+.photo figcaption b{display:block;font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:26px;line-height:1.2}
+.photo figcaption span{font-size:14.5px;opacity:.9}
+.card{width:100%;max-width:400px;background:var(--raise);border:1px solid var(--line);border-radius:22px;padding:30px 30px 30px;box-shadow:0 18px 50px -30px rgba(75,56,45,.45)}
+.logo{display:block;width:132px;height:auto;margin:0 auto 6px}
+@media(max-width:820px){.gate{grid-template-columns:minmax(0,1fr)}.photo{min-height:0;height:38vh;order:-1}.photo figcaption{inset-inline:20px;bottom:16px}.photo figcaption b{font-size:21px}.side{padding:0 16px 28px;margin-top:-34px;position:relative;z-index:2;place-items:start center}}
+h1{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:30px;color:var(--walnut);margin:14px 0 4px;text-align:center}
+.lead{margin:0 0 24px;text-align:center;color:var(--muted);font-size:15px}
+label{display:block;font-size:13.5px;color:var(--muted);margin:14px 0 6px}
+input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#FBF9F5;color:var(--fg);outline:none;direction:ltr;text-align:left}
+input:focus-visible{border-color:var(--bronze);box-shadow:0 0 0 3px rgba(164,124,97,.18)}
+button{font:inherit;cursor:pointer}
+.go{width:100%;margin-top:22px;padding:13px;border:0;border-radius:999px;background:var(--walnut);color:#F5F1EA;font-weight:600;font-size:16px}
+.go[disabled]{opacity:.6;cursor:default}
+.msg{min-height:22px;margin:14px 0 0;text-align:center;font-size:14px;color:var(--bad)}
+.note{margin:18px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.pick{display:grid;gap:10px;margin-top:8px}
+.pick button{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#FBF9F5;color:var(--walnut);font-weight:600;text-align:right}
+.pick button:hover{border-color:var(--bronze)}
+#app{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg)}
+#app.on{display:flex}
+#frame{flex:1;width:100%;border:0;background:var(--bg)}
+.bar{position:fixed;inset-block-end:14px;inset-inline-start:14px;display:flex;gap:8px;z-index:5}
+.bar button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--walnut);font-size:13.5px;backdrop-filter:blur(6px)}
+.who{position:fixed;inset-block-start:10px;inset-inline-start:12px;z-index:5;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--line);color:var(--muted);font-size:12.5px;pointer-events:none}
+.pop{position:fixed;inset-block-end:58px;inset-inline-start:14px;z-index:6;width:240px;padding:14px;border-radius:16px;background:var(--raise);border:1px solid var(--line);box-shadow:0 12px 30px -16px rgba(75,56,45,.5)}
+.pop p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.pop button{width:100%;padding:9px;border-radius:999px;border:1px solid var(--bad);background:transparent;color:var(--bad);font-size:14px}
+.staffbtn{border:0;background:none;padding:0;color:var(--bronze);text-decoration:underline;font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="gate" id="gate">
+  <div class="side">
+  <section class="card">
+    <img class="logo" src="img/logo.png" alt="סטודיו פרץ, עיצוב פנים" width="132" height="118">
+    <h1 id="title">האזור האישי</h1>
+    <p class="lead" id="lead">הכניסה היא עם הקישור האישי שקיבלתם מהסטודיו בוואטסאפ. יש לכם קוד? מזינים אותו כאן.</p>
+    <form id="form" novalidate>
+      <label for="email">מייל</label>
+      <input id="email" type="email" autocomplete="username" inputmode="email" required>
+      <label for="code">קוד בן 6 ספרות</label>
+      <input id="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" required>
+      <button class="go" id="go">כניסה</button>
+    </form>
+    <div class="pick" id="pick" hidden></div>
+    <p class="msg" id="msg" role="alert"></p>
+    <p class="note" id="note">אין קישור או קוד? אפשר לבקש חדש מהסטודיו.</p>
+    <p class="note"><button type="button" class="staffbtn" id="staffbtn">כניסה לצוות הסטודיו</button></p>
+    <form id="staffform" novalidate hidden>
+      <label for="staffemail">המייל של הסטודיו</label>
+      <input id="staffemail" type="email" autocomplete="username" inputmode="email" required>
+      <button class="go" id="staffgo">שליחת קישור כניסה למייל</button>
+    </form>
+  </section>
+  </div>
+  <figure class="photo" style="margin:0">
+    <img src="img/founders.jpg" alt="הודיה ויוסף חיים פרץ, סטודיו פרץ">
+    <figcaption><b>הודיה ויוסף חיים פרץ</b><span>סטודיו פרץ · אדריכלות ועיצוב פנים</span></figcaption>
+  </figure>
+</main>
+<div id="app">
+  <iframe id="frame" title="האזור האישי"></iframe>
+  <div class="who" id="who"></div>
+  <div class="bar"><button id="back" hidden>כל הדפים</button><button id="menu" aria-expanded="false">תפריט</button></div>
+  <div class="pop" id="pop" hidden>
+    <p>כדי להיכנס שוב צריך קישור חדש מהסטודיו.</p>
+    <button id="out">יציאה מהמכשיר הזה</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), CFG = window.PORTAL || {};
+  const say = (t, ok) => { $('msg').textContent = t || ''; $('msg').style.color = ok ? 'var(--muted)' : ''; };
+  if (!CFG.url || !CFG.key || !window.supabase) { say('המערכת עוד לא הוגדרה.'); $('go').disabled = true; return; }
+  if (!('serviceWorker' in navigator)) { say('הדפדפן הזה לא נתמך. אפשר לנסות דפדפן אחר, ולא במצב גלישה פרטית.'); $('go').disabled = true; return; }
+  const hash = location.hash, fromMail = /access_token=/.test(hash), mailFailed = /error_code=/.test(hash);
+  const sb = supabase.createClient(CFG.url, CFG.key);
+  const NAMES = { studio: 'הדשבורד של הסטודיו' };
+  let folders = [], labels = {}, isStaff = false;
+
+  // the gatekeeper must control this page before any project page is requested
+  const swReady = (async () => {
+    await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller)
+      await new Promise(r => { navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }); setTimeout(r, 3000); });
+    if (!navigator.serviceWorker.controller) { location.reload(); await new Promise(() => {}); }
+  })().catch(() => { say('הדפדפן הזה לא נתמך. אפשר לנסות דפדפן אחר, ולא במצב גלישה פרטית.'); $('go').disabled = true; throw new Error('no gatekeeper'); });
+  swReady.catch(() => {});
+  const sendAuth = async token => { await swReady; const c = navigator.serviceWorker.controller; if (!c) return;
+    await new Promise(r => { const ch = new MessageChannel(); ch.port1.onmessage = r; setTimeout(r, 1500);
+      c.postMessage({ type: 'auth', token, url: CFG.url, key: CFG.key }, [ch.port2]); }); };
+
+  const showGate = () => { $('app').classList.remove('on'); $('frame').removeAttribute('src'); $('gate').hidden = false; };
+  const open = f => { $('gate').hidden = true; $('app').classList.add('on'); $('back').hidden = folders.length < 2;
+    $('who').textContent = 'מחובר כ: ' + (labels[f] || NAMES[f] || f); $('frame').src = 'p/' + encodeURIComponent(f) + '/index.html'; };
+  const choose = () => { showGate(); $('form').hidden = true; $('note').hidden = true; $('title').textContent = 'לאן נכנסים?'; $('lead').textContent = 'בוחרים דף.';
+    $('pick').hidden = false; $('pick').innerHTML = '';
+    folders.forEach(f => { const b = document.createElement('button'); b.textContent = labels[f] || NAMES[f] || f; b.onclick = () => open(f); $('pick').appendChild(b); });
+    if (isStaff) { const b = document.createElement('button'); b.textContent = 'ניהול לקוחות: קישורים וכניסות'; b.onclick = () => { location.href = 'studio.html'; }; $('pick').appendChild(b); } };
+
+  // Permissions are enforced by the service: staff reads its own staff row, everyone reads only the projects they may see.
+  async function enter(session) {
+    say('נכנסים…', true);
+    await sendAuth(session.access_token);
+    const [{ data: staff, error: e1 }, { data: projects, error: e2 }] = await Promise.all([
+      sb.from('staff').select('display_name').eq('user_id', session.user.id).maybeSingle(),
+      sb.from('projects').select('folder,client_label').not('folder', 'is', null).order('client_label')]);
+    if (e1 || e2) { say('לא ניתן להתחבר כרגע. אפשר לנסות שוב בעוד רגע.'); return; }
+    isStaff = !!staff;
+    labels = { studio: staff ?'סטודיו פרץ · ' + staff.display_name : NAMES.studio };
+    (projects || []).forEach(p => { labels[p.folder] = p.client_label; });
+    folders = (staff ? ['studio'] : []).concat((projects || []).map(p => p.folder).filter(f => f !== 'studio'));
+    if (!folders.length) { say('המשתמש הזה עוד לא שויך לפרויקט. פונים לסטודיו.'); await sb.auth.signOut(); await sendAuth(null); return; }
+    say('');
+    folders.length === 1 && !isStaff ? open(folders[0]) : choose();
+  }
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault(); const email = $('email').value.trim(), token = $('code').value.replace(/\D/g, '');
+    if (!email || token.length !== 6) { say('צריך למלא מייל וקוד בן 6 ספרות.'); return; }
+    $('go').disabled = true; say('בודקים…', true);
+    const { data, error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
+    $('go').disabled = false;
+    if (error || !data.session) { say('הקוד לא נכון, כבר נוצל או שפג תוקפו. אפשר לבקש קוד חדש מהסטודיו.'); return; }
+    $('code').value = '';
+    await sb.from('logins').insert({ user_id: data.session.user.id, user_agent: navigator.userAgent.slice(0, 400) });
+    enter(data.session);
+  });
+  // Studio staff: a sign-in link to the studio's own mail. Never creates a user; Supabase's built-in mail
+  // reaches only the addresses of the Supabase account's team, so a client cannot use this door.
+  $('staffbtn').onclick = () => { $('form').hidden = true; $('note').hidden = true; $('staffform').hidden = false;
+    $('title').textContent = 'כניסה לצוות הסטודיו'; $('lead').textContent = 'שולחים קישור כניסה למייל של הסטודיו, ופותחים אותו במכשיר הזה.'; say(''); };
+  $('staffform').addEventListener('submit', async e => {
+    e.preventDefault(); const email = $('staffemail').value.trim();
+    if (!email) { say('צריך למלא מייל.'); return; }
+    $('staffgo').disabled = true; say('שולחים…', true);
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    $('staffgo').disabled = false;
+    if (error) { say(/rate|seconds/i.test(error.message) ? 'נשלחו יותר מדי מיילים. אפשר לנסות שוב בעוד שעה.' : 'השליחה לא הצליחה. המייל הזה לא רשום כצוות הסטודיו.'); return; }
+    say('נשלח. פותחים את המייל במכשיר הזה ולוחצים על הקישור.', true);
+  });
+  $('menu').onclick = () => { const p = $('pop'); p.hidden = !p.hidden; $('menu').setAttribute('aria-expanded', String(!p.hidden)); };
+  $('out').onclick = async () => { await sb.auth.signOut(); await sendAuth(null); location.replace('./'); };
+  $('back').onclick = choose;
+  sb.auth.onAuthStateChange((ev, session) => { if (ev === 'TOKEN_REFRESHED' && session) sendAuth(session.access_token); });
+  sb.auth.getSession().then(async ({ data }) => {
+    if (fromMail || mailFailed) history.replaceState(null, '', location.pathname);   // keep tokens out of the address bar
+    if (mailFailed && !data.session) { say('הקישור מהמייל כבר נוצל או פג תוקפו. אפשר לשלוח קישור חדש.'); return; }
+    if (!data.session) return;
+    if (fromMail) await sb.from('logins').insert({ user_id: data.session.user.id, user_agent: navigator.userAgent.slice(0, 400) });
+    enter(data.session);
+  });
+})();
+</script>
+</body>
+</html>

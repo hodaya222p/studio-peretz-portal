@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>סטודיו פרץ · ניהול לקוחות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500&display=swap">
+<style>
+:root{--bg:#F5F1EA;--raise:#FFFFFF;--line:#E4DACB;--walnut:#4B382D;--bronze:#A47C61;--fg:#3A2C24;--muted:#857A6E;--bad:#A14B3A;--ok:#4F7A5A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Assistant,system-ui,sans-serif;font-size:16px;line-height:1.5}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--raise)}
+header img{width:64px;height:auto}
+header a{color:var(--bronze);font-size:14px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:28px;color:var(--walnut);margin:6px 0 4px}
+h2{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:21px;color:var(--walnut);margin:0 0 10px}
+.lead{margin:0 0 20px;color:var(--muted)}
+.card{background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px}
+label{display:block;font-size:13.5px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;font:inherit;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#FBF9F5;color:var(--fg)}
+input[type=email],input[type=tel]{direction:ltr;text-align:left}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+button{font:inherit;cursor:pointer}
+.go{margin-top:14px;padding:11px 22px;border:0;border-radius:999px;background:var(--walnut);color:#F5F1EA;font-weight:600}
+.go[disabled]{opacity:.6;cursor:default}
+.ghost{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#FBF9F5;color:var(--walnut);font-size:14px}
+.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+.msg{min-height:20px;margin:10px 0 0;font-size:14px;color:var(--bad)}
+.result{margin-top:14px;padding:14px;border-radius:14px;background:#FBF9F5;border:1px dashed var(--bronze)}
+.result .link{direction:ltr;text-align:left;font-size:13px;word-break:break-all;color:var(--muted);margin:6px 0 10px}
+.code{font-size:26px;letter-spacing:6px;font-weight:600;color:var(--walnut);direction:ltr;display:inline-block}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.proj{border-top:1px solid var(--line);padding:14px 0 4px}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj h3{margin:0 0 6px;font-size:17px;color:var(--walnut)}
+.m{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.m:last-child{border-bottom:0}
+.m .who{direction:ltr;text-align:left;font-size:14.5px}
+.m .meta{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;margin:4px 0}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="img/logo.png" alt="סטודיו פרץ"><a href="./">חזרה לאזור האישי</a></header>
+<main>
+  <h1>ניהול לקוחות</h1>
+  <p class="lead" id="lead">טוען…</p>
+
+  <section class="card" id="add" hidden>
+    <h2>הוספת לקוח לפרויקט</h2>
+    <form id="form" novalidate>
+      <div class="row">
+        <div><label for="project">פרויקט</label><select id="project" required></select></div>
+        <div><label for="role">תפקיד</label>
+          <select id="role"><option value="client">לקוח</option><option value="drafter">שרטטת</option><option value="contractor">קבלן</option><option value="supplier">ספק</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="email">מייל</label><input id="email" type="email" inputmode="email" autocomplete="off" required></div>
+        <div><label for="phone">טלפון לוואטסאפ (לא חובה)</label><input id="phone" type="tel" inputmode="tel" placeholder="050-0000000" autocomplete="off"></div>
+      </div>
+      <button class="go" id="go">יצירת קישור</button>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <div class="result" id="result" hidden>
+      <b id="rtitle"></b>
+      <div class="link" id="rlink"></div>
+      <div class="acts">
+        <button class="ghost" id="copy">העתקת הקישור</button>
+        <a class="ghost" id="wa" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+      </div>
+      <p class="note">קוד לכניסה מאפליקציה במסך הבית (באייפון): <span class="code" id="rcode"></span> <button class="ghost" id="copycode">העתקת הקוד</button></p>
+      <p class="note">הקישור והקוד עובדים פעם אחת ותקפים 24 שעות. קישור חדש מבטל את הקודם.</p>
+    </div>
+  </section>
+
+  <section class="card" id="list" hidden>
+    <h2>מי נכנס לאיזה פרויקט</h2>
+    <div id="projects"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id), CFG = window.PORTAL || {};
+  const ROLE = { client: 'לקוח', drafter: 'שרטטת', contractor: 'קבלן', supplier: 'ספק' };
+  const ERR = { not_staff: 'רק הסטודיו יכול ליצור קישור.', bad_email: 'המייל לא תקין.', no_such_project: 'הפרויקט לא נמצא.',
+    not_signed_in: 'צריך להתחבר מחדש.', bad_role: 'תפקיד לא תקין.' };
+  const say = (t, ok) => { $('msg').textContent = t || ''; $('msg').style.color = ok ? 'var(--muted)' : ''; };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const when = t => t ? new Date(t).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+  const device = ua => !ua ? '' : /iPhone/.test(ua) ? 'אייפון' : /iPad/.test(ua) ? 'אייפד' : /Android/.test(ua) ? 'אנדרואיד'
+    : /Windows/.test(ua) ? 'מחשב Windows' : /Mac OS/.test(ua) ? 'מחשב Mac' : 'מכשיר אחר';
+  const sb = supabase.createClient(CFG.url, CFG.key);
+
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { $('lead').innerHTML = 'צריך להתחבר קודם. <a href="./">לדף הכניסה</a>'; return; }
+  const { data: staff } = await sb.from('staff').select('display_name').eq('user_id', session.user.id).maybeSingle();
+  if (!staff) { $('lead').textContent = 'המסך הזה פתוח רק לסטודיו.'; return; }
+  $('lead').textContent = 'שלום ' + staff.display_name + '. כאן מוסיפים לקוח לפרויקט, שולחים לו קישור, ורואים מי נכנס.';
+  $('add').hidden = $('list').hidden = false;
+
+  let projects = [];
+  async function load() {
+    const [{ data: p }, { data: m, error }] = await Promise.all([
+      sb.from('projects').select('id,name,client_label').order('client_label'), sb.rpc('staff_members')]);
+    projects = p || [];
+    $('project').innerHTML = projects.map(x => `<option value="${x.id}">${esc(x.client_label)} · ${esc(x.name)}</option>`).join('');
+    const by = {}; (m || []).forEach(r => (by[r.project_id] = by[r.project_id] || []).push(r));
+    $('projects').innerHTML = error ? '<p class="empty">לא ניתן לטעון את הרשימה כרגע.</p>' : projects.map(x => `
+      <div class="proj"><h3>${esc(x.client_label)} <span class="meta">· ${esc(x.name)}</span></h3>
+      ${(by[x.id] || []).map(r => `<div class="m"><div><div class="who">${esc(r.email)}</div>
+        <div class="meta">${ROLE[r.role] || r.role} · ${r.login_count ? 'נכנס ' + r.login_count + ' פעמים, אחרונה ' + when(r.last_login) + (r.last_device ? ' מ' + device(r.last_device) : '') : 'עוד לא נכנס'}</div></div>
+        <button class="ghost danger" data-p="${x.id}" data-u="${r.user_id}" data-e="${esc(r.email)}">הסרה מהפרויקט</button></div>`).join('') || '<p class="empty">אין עדיין אף אחד בפרויקט.</p>'}
+      </div>`).join('');
+  }
+
+  $('projects').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-u]'); if (!b) return;
+    if (!confirm(`להסיר את ${b.dataset.e} מהפרויקט? הגישה נחסמת מיד.`)) return;
+    b.disabled = true;
+    const { error } = await sb.from('project_members').delete().eq('project_id', b.dataset.p).eq('user_id', b.dataset.u);
+    if (error) { alert('ההסרה לא הצליחה. אפשר לנסות שוב.'); b.disabled = false; return; }
+    load();
+  });
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault(); say(''); $('result').hidden = true;
+    const email = $('email').value.trim(), project_id = $('project').value, role = $('role').value;
+    if (!email) { say('צריך למלא מייל.'); return; }
+    $('go').disabled = true; say('יוצרים קישור…', true);
+    const { data, error } = await sb.functions.invoke('create-login-link', { body: { email, project_id, role } });
+    $('go').disabled = false;
+    if (error || !data || !data.link) {
+      let code = data && data.error; try { code = code || (await error.context.json()).error; } catch (_) {}
+      say(ERR[code] || 'יצירת הקישור לא הצליחה. אפשר לנסות שוב.'); return;
+    }
+    say('');
+    const text = `שלום, זה הקישור האישי לפרויקט שלכם בסטודיו פרץ:\n${data.link}\n\nלוחצים על "כניסה לפרויקט", והמכשיר נשאר מחובר. הקישור עובד פעם אחת ותקף 24 שעות.`;
+    let phone = $('phone').value.replace(/\D/g, ''); if (phone.startsWith('0')) phone = '972' + phone.slice(1);
+    $('rtitle').textContent = 'קישור עבור ' + data.email + ' · ' + data.client_label;
+    $('rlink').textContent = data.link; $('rcode').textContent = data.code || '';
+    $('wa').href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+    $('copy').onclick = () => navigator.clipboard.writeText(data.link).then(() => { $('copy').textContent = 'הועתק ✓'; });
+    $('copycode').onclick = () => navigator.clipboard.writeText(data.code).then(() => { $('copycode').textContent = 'הועתק ✓'; });
+    $('copy').textContent = 'העתקת הקישור'; $('copycode').textContent = 'העתקת הקוד';
+    $('result').hidden = false; $('email').value = ''; $('phone').value = '';
+    load();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

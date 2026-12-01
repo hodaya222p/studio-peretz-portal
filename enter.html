@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>סטודיו פרץ · כניסה לפרויקט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500&display=swap">
+<style>
+:root{--bg:#F5F1EA;--raise:#FFFFFF;--line:#E4DACB;--walnut:#4B382D;--bronze:#A47C61;--fg:#3A2C24;--muted:#857A6E;--bad:#A14B3A}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Assistant,system-ui,sans-serif;font-size:16px;line-height:1.5;display:grid;place-items:center;padding:24px 16px}
+.card{width:100%;max-width:400px;background:var(--raise);border:1px solid var(--line);border-radius:22px;padding:34px 28px 28px;box-shadow:0 18px 50px -30px rgba(75,56,45,.45);text-align:center}
+.logo{display:block;width:132px;height:auto;margin:0 auto 6px}
+h1{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:30px;color:var(--walnut);margin:14px 0 4px}
+.lead{margin:0 0 24px;color:var(--muted);font-size:15px}
+.go{width:100%;padding:15px;border:0;border-radius:999px;background:var(--walnut);color:#F5F1EA;font:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.go[disabled]{opacity:.6;cursor:default}
+.msg{min-height:22px;margin:16px 0 0;font-size:14.5px;color:var(--bad)}
+.alt{display:inline-block;margin-top:18px;font-size:14px;color:var(--bronze)}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="img/logo.png" alt="סטודיו פרץ, עיצוב פנים" width="132" height="118">
+  <h1>ברוכים הבאים</h1>
+  <p class="lead">קיבלתם מהסטודיו קישור אישי לפרויקט שלכם. הכניסה היא בלחיצה אחת, והמכשיר הזה יישאר מחובר.</p>
+  <button class="go" id="go">כניסה לפרויקט</button>
+  <p class="msg" id="msg" role="alert"></p>
+  <a class="alt" href="./?code=1">יש לי קוד</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(() => {
+  // Never verify on page load: WhatsApp and mail scanners open links in advance and would burn them.
+  const $ = id => document.getElementById(id), CFG = window.PORTAL || {};
+  const USED = 'הקישור כבר נוצל או פג תוקפו. אפשר לבקש קישור חדש מהסטודיו.';
+  const say = (t, ok) => { $('msg').textContent = t || ''; $('msg').style.color = ok ? 'var(--muted)' : ''; };
+  const th = new URLSearchParams(location.search).get('th');
+  if (!CFG.url || !CFG.key || !window.supabase) { say('המערכת עוד לא הוגדרה.'); $('go').disabled = true; return; }
+  if (!th) { say('הקישור לא שלם. אפשר לבקש קישור חדש מהסטודיו.'); $('go').disabled = true; return; }
+  history.replaceState(null, '', location.pathname);           // keep the token out of history and screenshots
+  const sb = supabase.createClient(CFG.url, CFG.key);
+
+  $('go').addEventListener('click', async () => {
+    $('go').disabled = true; say('נכנסים…', true);
+    const { data, error } = await sb.auth.verifyOtp({ token_hash: th, type: 'magiclink' });
+    if (error || !data.session) { say(USED); return; }
+    await sb.from('logins').insert({ user_id: data.session.user.id, user_agent: navigator.userAgent.slice(0, 400) });
+    location.replace('./');
+  });
+})();
+</script>
+</body>
+</html>
